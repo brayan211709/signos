@@ -1,0 +1,40 @@
+COMO RODAR O SITE DE SIGNOS
+===========================
+
+1. Extraia TODOS os arquivos na mesma pasta:
+
+   zodiac_py/
+   ├── app.py
+   ├── index.html
+   ├── signos.DB          <-- banco dos signos (OBRIGATORIO)
+   ├── registros.bd       <-- criado automatico
+   └── static/
+       ├── style.css
+       └── app.js
+
+2. Abra o terminal DENTRO da pasta zodiac_py
+
+3. Rode o servidor Python:
+
+   python app.py
+   ou
+   python3 app.py
+
+4. Abra no navegador:
+
+   http://localhost:8080
+
+IMPORTANTE
+----------
+- NAO abra o index.html com duplo clique.
+  Tem que rodar o app.py primeiro.
+
+- O arquivo signos.DB tem que ficar na MESMA pasta do app.py.
+
+- signos.DB e um banco SQLite (arquivo binario).
+  Nao abre no Bloco de Notas.
+
+Ver os registros de quem usou o site:
+-------------------------------------
+python -c "import sqlite3; c=sqlite3.connect('registros.bd');
+[print(r) for r in c.execute('SELECT * FROM registros')]"
